@@ -25,7 +25,7 @@ Now I will begin to keep a checklist of things that need to be fully implemented
   4) Allow the user to change the anatomical plane of the DICOM file(COMPLETED)
   5) Allow the user to zoom in/out of the image(COMPLETED)
   6) Allow the user to guess where they think the nodule is located(COMPLETED)
-  7) Sync all of the data from all previous steps with the eye tracker
+  7) Sync all of the data from all previous steps with the eye tracker(IN PROGRESS)
   8) Feed this back to HFAN in a presentable way so they can do their research work
 
 Here are some suggested controls to keep in mind(subject to change):
@@ -39,4 +39,33 @@ Here are some suggested controls to keep in mind(subject to change):
 If there is anything else important I've missed, please feel free to add on.
 
 # Currently working on implementing
-  Allowing the user to guess where the nodule is located.
+  Replay Script
+
+
+# Steps for using replay scripts.
+  1) Run experiment and record data
+  2) You can either make a copy with the corrected times, or modify your original csv in place, and create a copy of your old csv.
+        - IN PLACE:
+            - py "{filepath for sync_telemetry_edf.py}" "{filepath of your original csv file}" --edf "{filepath of your edf file}" --in-place
+            - Running this creates a new csv file called {session number}_telemetry_raw.cs
+        - OUT OF PLACE
+           - py "{filepath for sync_telemetry_edf.py}" "{filepath of your original csv file}" --edf "{filepath of your edf file}"
+  3) (Optional) Verify the sync was successful
+     - py "{filepath for verify_sync.py}" "{filepath of csv file}" --edf "{filepath of edf file}"
+    
+  4) Launching replay script
+     - py "{filepath for replay_experiment.py}" "{filepath for csv file}" --edf "{filepath for edf file}"
+       - add to save the video as a .mp4:
+         --export-dir "C:\Users\asosa02\Downloads\replays\exported_videos"
+          (add --no-truth to hide replay-only yellow ground-truth boxes, or --trial 1 to load a single trial).
+
+  # Controls
+  . Space Play/Pause
+  · , / . (or A / D) step 1 frame
+  · [ / ] speed (0.25x–2x) 
+  · N / P next/previous trial 
+  · T ground-truth boxes 
+  · E 1000 Hz EDF trail 
+  · G CSV crosshair 
+  · H debug HUD ·
+  . Q / Esc quit.
