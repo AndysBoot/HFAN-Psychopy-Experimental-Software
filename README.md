@@ -63,11 +63,11 @@ If there is anything else important I've missed, please feel free to add on.
 # Controls
   Controls:
     SPACE       Play / Pause
-    , / .       Step -1 / +1 frame (or A / D)
-    [ / ]       Decrease / Increase playback speed (0.25x - 2x)
-    B           Cycle eye mode (BOTH / RIGHT / LEFT / AVG)
-    T           Toggle forced Ground-Truth nodule overlay
-    E / G       Toggle 1000 Hz EDF trail / CSV gaze crosshair
-    H           Toggle bottom debug HUD
-    N / P       Next / Previous trial
-    Q / ESC     Quit
+    - , / .       Step -1 / +1 frame (or A / D)
+    - [ / ]       Decrease / Increase playback speed (0.25x - 2x)
+    - B           Cycle eye mode (BOTH / RIGHT / LEFT / AVG)
+    - T           Toggle forced Ground-Truth nodule overlay
+    - E / G       Toggle 1000 Hz EDF trail / CSV gaze crosshair
+    - H           Toggle bottom debug HUD
+    - N / P       Next / Previous trial
+    - Q / ESC     Quit
